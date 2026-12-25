@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Paukov</title>
+<meta name="claude:search" content="A welcome page with one button that opens a private app, over mountains drawn with keyboard symbols on a white background.">
+<style>
+:root{color-scheme:light;--beige:#a8916a;}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;background:#fff}
+#alpine{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16vh 20px 40px;font-family:system-ui,-apple-system,sans-serif}
+h1{color:var(--beige);font-weight:400;font-size:clamp(44px,9vw,72px);margin-bottom:28px}
+.open{font-size:17px;padding:12px 56px;border-radius:8px;background:var(--beige);color:#fff;text-decoration:none}
+.open:focus-visible{outline:2px solid #66730a;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>welcome</h1>
+<a class="open" href="https://claude.ai/artifact/9NxXfTmSWo5j4NyUuxmEPn">open</a>
+</main>
+<script>
+/* Paints the backdrop: alpine peaks and meadows drawn with keyboard symbols. */
+(function () {
+  const c = document.createElement('canvas'); c.id = 'alpine'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
+  const rnd = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + (s || 0) * 74.7) * 43758.5453; return n - Math.floor(n); };
+  const pick = (list, r) => list[Math.floor(r * list.length) % list.length];
+  function paint() {
+    const W = c.clientWidth, H = c.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (!W || !H) return;
+    c.width = W * dpr; c.height = H * dpr;
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+    g.font = '600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const cw = 10, ch = 14, cols = Math.ceil(W / cw), rows = Math.ceil(H / ch);
+    const put = (col, row, sym, color) => { g.fillStyle = color; g.fillText(sym, col * cw + cw / 2, row * ch + ch / 2); };
+    const shade = (col, row, color) => { g.fillStyle = color; g.fillRect(col * cw, row * ch, cw, ch); };
+    /* a ridge is the highest of several peaks: [x, top, halfWidth] as fractions of the window */
+    const ridge = (peaks, base) => (col) => {
+      const x = col / cols; let y = base;
+      peaks.forEach(([px, top, w]) => { const d = Math.abs(x - px) / w; if (d < 1) y = Math.min(y, base - (base - top) * (1 - d)); });
+      return Math.round(y * rows + (rnd(col, 1) - 0.5) * 1.6);
+    };
+    const far = ridge([[0.03, 0.44, 0.16], [0.22, 0.38, 0.19], [0.45, 0.47, 0.18], [0.64, 0.35, 0.21], [0.84, 0.43, 0.18], [1.0, 0.37, 0.17]], 0.70);
+    const near = ridge([[0.11, 0.47, 0.19], [0.36, 0.56, 0.22], [0.75, 0.50, 0.23], [0.97, 0.58, 0.18]], 0.80);
+    const meadow = (col) => Math.round((0.765 + 0.024 * Math.sin(col / cols * 11) + 0.012 * Math.sin(col / cols * 27)) * rows);
+    const front = (col) => Math.round((0.875 + 0.028 * Math.sin(col / cols * 8 + 2)) * rows);
+    const slopeSym = (fn, col) => { const d = fn(col + 1) - fn(col - 1); return d < 0 ? '/' : d > 0 ? '\\' : '^'; };
+    for (let col = 0; col < cols; col++) {
+      const f = far(col), n = near(col), m = meadow(col), m2 = front(col);
+      for (let row = 0; row < rows; row++) {
+        const r = rnd(col, row), r2 = rnd(col, row, 3);
+        if (row >= m) {
+          const low = row >= m2;
+          shade(col, row, low ? 'rgba(128,148,48,.16)' : 'rgba(112,132,40,.12)');
+          if (row === m || row === m2) put(col, row, pick(['"', '~', '"', 'v'], r), '#66730a');
+          else if (r2 > 0.968) put(col, row, pick(['*', '@', '+', 'o'], r), pick(['#c79a2e', '#b8a27a', '#c2703a'], rnd(col, row, 5)));
+          else if (r < 0.78) put(col, row, pick([',', ';', '"', 'v', 'w', '\\', '|', '/', '.'], rnd(col, row, 7)), low ? '#7d8c22' : '#8e9d38');
+        } else if (row >= n) {
+          const depth = row - n;
+          shade(col, row, 'rgba(90,104,30,.10)');
+          if (depth === 0) put(col, row, slopeSym(near, col), '#4d5708');
+          else if (n < rows * 0.64 && depth < 2 + rnd(col, 2) * 3 && row < rows * 0.66) put(col, row, pick(['*', "'", '^', '*'], r), '#a9ad8c');
+          else if (r < 0.52) put(col, row, r2 < 0.45 ? pick(['.', ':', '.'], r2 * 2) : pick([slopeSym(near, col), '|', '%'], rnd(col, row, 9)), '#7f8a45');
+        } else if (row >= f) {
+          const depth = row - f;
+          shade(col, row, 'rgba(90,104,30,.05)');
+          if (depth === 0) put(col, row, slopeSym(far, col), '#8b9458');
+          else if (f < rows * 0.52 && depth < 1 + rnd(col, 4) * 3) put(col, row, pick(['*', "'", '.'], r), '#bfc2a6');
+          else if (r < 0.34) put(col, row, pick(['.', ':', '.', '-'], r2), '#b3ba8c');
+        } else if (r < 0.020) put(col, row, pick(['.', '.', '+', '*', '\u00b7'], r2), '#dcdfc8');
+      }
+      /* small pines standing on the meadow line, in clusters */
+      if (Math.sin(col / 7) + Math.sin(col / 17 + 1) > 0.7 && col % 2 === 0) {
+        const h = 2 + Math.floor(rnd(col, 8) * 2);
+        for (let k = 1; k <= h; k++) put(col, m - k, '^', '#55610a');
+      }
+    }
+    /* dotted sun, a nod to the dot-matrix circle on the live stream */
+    const sx = Math.round(cols * 0.86), sy = Math.round(rows * 0.17);
+    for (let a = 0; a < 40; a++) { const t = a / 40 * Math.PI * 2; put(sx + Math.round(Math.cos(t) * 7), sy + Math.round(Math.sin(t) * 5), a % 5 ? '\u00b7' : 'o', '#c9b48a'); }
+  }
+  let timer; window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(paint, 150); });
+  paint();
+})();
+</script>
+</body>
+</html>
