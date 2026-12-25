@@ -3,27 +3,65 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexander Paukov</title>
-<meta name="claude:search" content="A welcome page with one button that opens a private app, over mountains drawn with keyboard symbols on a white background.">
+<meta name="claude:search" content="A personal portfolio page for Alexander Paukov with mountains drawn with keyboard symbols, then work, about and contact sections.">
 <style>
-:root{color-scheme:light;--beige:#a8916a;}
+:root{color-scheme:light;--ink:#2f3604;--soft:#6b6f4a;--beige:#8c744b;--line:#e2dcc6}
 *{box-sizing:border-box;margin:0}
-html,body{min-height:100%;background:#fff}
-#alpine{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16vh 20px 40px;font-family:system-ui,-apple-system,sans-serif}
-h1{color:var(--beige);font-weight:400;font-size:clamp(44px,9vw,72px);margin-bottom:28px}
-.open{font-size:17px;padding:12px 56px;border-radius:8px;background:var(--beige);color:#fff;text-decoration:none}
-.open:focus-visible{outline:2px solid #66730a;outline-offset:2px}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:18px/1.6 system-ui,-apple-system,sans-serif}
+#hero{position:relative;height:88vh;min-height:420px}
+#alpine{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px max(20px,calc(50% - 440px))}
+nav .name{color:var(--ink);font-weight:700;text-decoration:none}
+nav div{display:flex;gap:8px}
+.btn{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px}
+.btn:hover{border-color:var(--beige)}
+.btn.main{background:var(--beige);border-color:var(--beige);color:#fff}
+a:focus-visible{outline:2px solid #66730a;outline-offset:2px}
+a{color:#55610a}
+section{max-width:920px;margin:0 auto;padding:64px 20px;scroll-margin-top:110px}
+h2{color:var(--beige);font-weight:400;font-size:40px;line-height:1.2;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px}
+h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--soft);font-size:16px}
+p{max-width:60ch}p+p{margin-top:14px}
+footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding:24px 20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header id="hero"></header>
+<nav>
+<a class="name" href="#hero">Alexander Paukov</a>
+<div><a class="btn" href="#work">Work</a><a class="btn" href="#about">About</a><a class="btn" href="#contact">Contact</a></div>
+</nav>
 <main>
-<h1>welcome</h1>
-<a class="open" href="https://claude.ai/artifact/9NxXfTmSWo5j4NyUuxmEPn">open</a>
+<section id="work">
+<h2>work</h2>
+<div class="cards">
+<div class="card"><h3>Custom album posters</h3><p>Posters made to order around the album you choose.</p></div>
+<div class="card"><h3>Music-inspired wall art</h3><p>Original designs for people who want their music on the wall.</p></div>
+<div class="card"><h3>Print or digital</h3><p>Get a printed poster shipped, or a file to print locally.</p></div>
+</div>
+<a class="btn main" href="https://onekeepsposters.etsy.com" target="_blank" rel="noopener">Visit the OneKeeps shop</a>
+</section>
+<section id="about">
+<h2>about</h2>
+<p>I'm a student in Slovakia. In 2025 I started OneKeeps, a small poster shop, where I do the design and plan the marketing.</p>
+<p>Away from the desk I race bikes.</p>
+</section>
+<section id="contact">
+<h2>contact</h2>
+<p style="margin-bottom:24px">Questions about a poster, or an idea for one? Write to onekeepsofficial@gmail.com.</p>
+<a class="btn main" href="mailto:onekeepsofficial@gmail.com">Send an email</a>
+</section>
 </main>
+<footer>© 2026 Alexander Paukov</footer>
 <script>
 /* Paints the backdrop: alpine peaks and meadows drawn with keyboard symbols. */
 (function () {
-  const c = document.createElement('canvas'); c.id = 'alpine'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
+  const c = document.createElement('canvas'); c.id = 'alpine'; c.setAttribute('aria-hidden', 'true'); document.getElementById('hero').prepend(c);
   const rnd = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + (s || 0) * 74.7) * 43758.5453; return n - Math.floor(n); };
   const pick = (list, r) => list[Math.floor(r * list.length) % list.length];
   function paint() {
