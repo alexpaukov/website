@@ -3,126 +3,65 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexander Paukov</title>
-<meta name="claude:search" content="A personal portfolio page for Alexander Paukov with mountains drawn with keyboard symbols, then work, about and contact sections.">
+<meta name="claude:search" content="A personal portfolio page for Alexander Paukov with work, about and contact sections.">
 <style>
 :root{color-scheme:light;--ink:#2f3604;--soft:#6b6f4a;--beige:#8c744b;--line:#e2dcc6}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:#fff;color:var(--ink);font:18px/1.6 system-ui,-apple-system,sans-serif}
-#hero{position:relative;height:88vh;min-height:420px}
-#alpine{position:absolute;inset:0;width:100%;height:100%}
-nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px max(20px,calc(50% - 440px))}
-nav .name{color:var(--ink);font-weight:700;text-decoration:none}
+body{background:#fff;color:var(--ink);font:18px/1.6 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+footer{margin-top:auto}
+main,nav,footer{flex-shrink:0}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:18px max(20px,calc(50% - 440px))}
+nav .name{color:var(--ink);font-size:21px;font-weight:700;text-decoration:none}
 nav div{display:flex;gap:8px}
 .btn{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px}
 .btn:hover{border-color:var(--beige)}
 .btn.main{background:var(--beige);border-color:var(--beige);color:#fff}
 a:focus-visible{outline:2px solid #66730a;outline-offset:2px}
 a{color:#55610a}
-section{max-width:920px;margin:0 auto;padding:64px 20px;scroll-margin-top:110px}
+section{max-width:920px;margin:0 auto;padding:24px 20px;scroll-margin-top:80px}
+section:first-child{padding-top:40px}
 h2{color:var(--beige);font-weight:400;font-size:40px;line-height:1.2;margin-bottom:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,min(100%,320px));gap:16px}
 .card{border:1px solid var(--line);border-radius:12px;padding:20px}
-h3{font-size:19px;margin-bottom:6px}
+h3{font-size:19px;margin-bottom:6px}h3:last-child{margin-bottom:0}
 .card p{color:var(--soft);font-size:16px}
+#contact .cards{grid-template-columns:minmax(0,max-content)}#contact .card{padding:10px 16px;overflow-wrap:anywhere}#contact h3{font-size:16px}
+#about p{opacity:.7}
+#about strong{font-weight:400;font-size:15px;opacity:.85}
+.shop{display:block;color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s,background-color .4s,border-color .4s}
+.shop:hover,.shop:focus-visible{transform:translateY(-6px) scale(1.02);background:#f3ecdd;border-color:var(--beige);box-shadow:0 12px 28px rgba(140,116,75,.25)}
+@media (prefers-reduced-motion:reduce){.shop{transition:none}.shop:hover,.shop:focus-visible{transform:none}}
 p{max-width:60ch}p+p{margin-top:14px}
 footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding:24px 20px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header id="hero"></header>
 <nav>
-<a class="name" href="#hero">Alexander Paukov</a>
-<div><a class="btn" href="#work">Work</a><a class="btn" href="#about">About</a><a class="btn" href="#contact">Contact</a></div>
+<a class="name" href="#projects">Alexander Paukov</a>
 </nav>
 <main>
-<section id="work">
-<h2>work</h2>
+<section id="projects">
+<h2>projects</h2>
 <div class="cards">
-<div class="card"><h3>Custom album posters</h3><p>Posters made to order around the album you choose.</p></div>
-<div class="card"><h3>Music-inspired wall art</h3><p>Original designs for people who want their music on the wall.</p></div>
-<div class="card"><h3>Print or digital</h3><p>Get a printed poster shipped, or a file to print locally.</p></div>
+<a class="card shop" href="https://onekeepsposters.etsy.com" target="_blank" rel="noopener"><h3>OneKeeps Posters</h3><p>Music-inspired wall art: original designs, a passion project turned into a small business.</p></a>
 </div>
-<a class="btn main" href="https://onekeepsposters.etsy.com" target="_blank" rel="noopener">Visit the OneKeeps shop</a>
 </section>
 <section id="about">
 <h2>about</h2>
-<p>I'm a student in Slovakia. In 2025 I started OneKeeps, a small poster shop, where I do the design and plan the marketing.</p>
-<p>Away from the desk I race bikes.</p>
+<p><strong>Dec 2024</strong> — "design a poster"</p>
+<p><strong>Aug 2025</strong> — founded OneKeeps Posters</p>
+<p><strong>Dec 2026</strong> — OneKeeps reached 500 orders</p>
+
 </section>
 <section id="contact">
 <h2>contact</h2>
-<p style="margin-bottom:24px">Questions about a poster, or an idea for one? Write to onekeepsofficial@gmail.com.</p>
-<a class="btn main" href="mailto:onekeepsofficial@gmail.com">Send an email</a>
+<div class="cards">
+<a class="card shop" href="mailto:alex.paukov72@gmail.com"><h3>alex.paukov72@gmail.com</h3></a>
+</div>
 </section>
 </main>
 <footer>© 2026 Alexander Paukov</footer>
-<script>
-/* Paints the backdrop: alpine peaks and meadows drawn with keyboard symbols. */
-(function () {
-  const c = document.createElement('canvas'); c.id = 'alpine'; c.setAttribute('aria-hidden', 'true'); document.getElementById('hero').prepend(c);
-  const rnd = (x, y, s) => { const n = Math.sin(x * 127.1 + y * 311.7 + (s || 0) * 74.7) * 43758.5453; return n - Math.floor(n); };
-  const pick = (list, r) => list[Math.floor(r * list.length) % list.length];
-  function paint() {
-    const W = c.clientWidth, H = c.clientHeight, dpr = window.devicePixelRatio || 1;
-    if (!W || !H) return;
-    c.width = W * dpr; c.height = H * dpr;
-    const g = c.getContext('2d'); g.scale(dpr, dpr);
-    
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
-    g.font = '600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const cw = 10, ch = 14, cols = Math.ceil(W / cw), rows = Math.ceil(H / ch);
-    const put = (col, row, sym, color) => { g.fillStyle = color; g.fillText(sym, col * cw + cw / 2, row * ch + ch / 2); };
-    const shade = (col, row, color) => { g.fillStyle = color; g.fillRect(col * cw, row * ch, cw, ch); };
-    /* a ridge is the highest of several peaks: [x, top, halfWidth] as fractions of the window */
-    const ridge = (peaks, base) => (col) => {
-      const x = col / cols; let y = base;
-      peaks.forEach(([px, top, w]) => { const d = Math.abs(x - px) / w; if (d < 1) y = Math.min(y, base - (base - top) * (1 - d)); });
-      return Math.round(y * rows + (rnd(col, 1) - 0.5) * 1.6);
-    };
-    const far = ridge([[0.03, 0.44, 0.16], [0.22, 0.38, 0.19], [0.45, 0.47, 0.18], [0.64, 0.35, 0.21], [0.84, 0.43, 0.18], [1.0, 0.37, 0.17]], 0.70);
-    const near = ridge([[0.11, 0.47, 0.19], [0.36, 0.56, 0.22], [0.75, 0.50, 0.23], [0.97, 0.58, 0.18]], 0.80);
-    const meadow = (col) => Math.round((0.765 + 0.024 * Math.sin(col / cols * 11) + 0.012 * Math.sin(col / cols * 27)) * rows);
-    const front = (col) => Math.round((0.875 + 0.028 * Math.sin(col / cols * 8 + 2)) * rows);
-    const slopeSym = (fn, col) => { const d = fn(col + 1) - fn(col - 1); return d < 0 ? '/' : d > 0 ? '\\' : '^'; };
-    for (let col = 0; col < cols; col++) {
-      const f = far(col), n = near(col), m = meadow(col), m2 = front(col);
-      for (let row = 0; row < rows; row++) {
-        const r = rnd(col, row), r2 = rnd(col, row, 3);
-        if (row >= m) {
-          const low = row >= m2;
-          shade(col, row, low ? 'rgba(128,148,48,.16)' : 'rgba(112,132,40,.12)');
-          if (row === m || row === m2) put(col, row, pick(['"', '~', '"', 'v'], r), '#66730a');
-          else if (r2 > 0.968) put(col, row, pick(['*', '@', '+', 'o'], r), pick(['#c79a2e', '#b8a27a', '#c2703a'], rnd(col, row, 5)));
-          else if (r < 0.78) put(col, row, pick([',', ';', '"', 'v', 'w', '\\', '|', '/', '.'], rnd(col, row, 7)), low ? '#7d8c22' : '#8e9d38');
-        } else if (row >= n) {
-          const depth = row - n;
-          shade(col, row, 'rgba(90,104,30,.10)');
-          if (depth === 0) put(col, row, slopeSym(near, col), '#4d5708');
-          else if (n < rows * 0.64 && depth < 2 + rnd(col, 2) * 3 && row < rows * 0.66) put(col, row, pick(['*', "'", '^', '*'], r), '#a9ad8c');
-          else if (r < 0.52) put(col, row, r2 < 0.45 ? pick(['.', ':', '.'], r2 * 2) : pick([slopeSym(near, col), '|', '%'], rnd(col, row, 9)), '#7f8a45');
-        } else if (row >= f) {
-          const depth = row - f;
-          shade(col, row, 'rgba(90,104,30,.05)');
-          if (depth === 0) put(col, row, slopeSym(far, col), '#8b9458');
-          else if (f < rows * 0.52 && depth < 1 + rnd(col, 4) * 3) put(col, row, pick(['*', "'", '.'], r), '#bfc2a6');
-          else if (r < 0.34) put(col, row, pick(['.', ':', '.', '-'], r2), '#b3ba8c');
-        } else if (r < 0.020) put(col, row, pick(['.', '.', '+', '*', '\u00b7'], r2), '#dcdfc8');
-      }
-      /* small pines standing on the meadow line, in clusters */
-      if (Math.sin(col / 7) + Math.sin(col / 17 + 1) > 0.7 && col % 2 === 0) {
-        const h = 2 + Math.floor(rnd(col, 8) * 2);
-        for (let k = 1; k <= h; k++) put(col, m - k, '^', '#55610a');
-      }
-    }
-    /* dotted sun, a nod to the dot-matrix circle on the live stream */
-    const sx = Math.round(cols * 0.86), sy = Math.round(rows * 0.17);
-    for (let a = 0; a < 40; a++) { const t = a / 40 * Math.PI * 2; put(sx + Math.round(Math.cos(t) * 7), sy + Math.round(Math.sin(t) * 5), a % 5 ? '\u00b7' : 'o', '#c9b48a'); }
-  }
-  let timer; window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(paint, 150); });
-  paint();
-})();
-</script>
 </body>
 </html>
