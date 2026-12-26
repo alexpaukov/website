@@ -29,7 +29,7 @@ h3{font-size:19px;margin-bottom:6px}h3:last-child{margin-bottom:0}
 .card p{color:var(--soft);font-size:16px}
 #contact .cards{grid-template-columns:minmax(0,max-content)}#contact .card{padding:10px 16px;overflow-wrap:anywhere}#contact h3{font-size:16px}
 #about p{opacity:.7}
-#about strong{font-weight:400;font-size:15px;opacity:.85}
+#about strong{font-weight:400}
 .shop{display:block;color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s,background-color .4s,border-color .4s}
 .shop:hover,.shop:focus-visible{transform:translateY(-6px) scale(1.02);background:#f3ecdd;border-color:var(--beige);box-shadow:0 12px 28px rgba(140,116,75,.25)}
 @media (prefers-reduced-motion:reduce){.shop{transition:none}.shop:hover,.shop:focus-visible{transform:none}}
@@ -38,8 +38,12 @@ footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid v
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 32%,rgba(255,255,255,.35) 80%),url(art.jpg) left 13vw center/cover no-repeat}
 .card{background:rgba(255,255,255,.92)}
-#about p{opacity:1;color:var(--soft)}
+#about p{font-size:15px;opacity:.85;color:var(--soft)}
 footer{background:#fff}
+#projects .cards{grid-template-columns:repeat(auto-fill,min(100%,250px))}
+#projects .card{padding:12px 14px}
+#projects h3{font-size:16px;margin-bottom:4px}
+#projects .card p{font-size:13.5px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -70,6 +74,7 @@ footer{background:#fff}
 <footer>© 2026 Alexander Paukov</footer>
 <script src="cat.js"></script>
 <script src="login.js"></script>
-<script src="peek.js"></script>
+<script src="greet.js"></script>
+<script src="cop.js"></script>
 </body>
 </html>
