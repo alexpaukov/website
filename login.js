@@ -1,7 +1,7 @@
 (function () {
   var nav = document.querySelector('nav');
   if (!nav) return;
-  var URL_ = 'https://claude.ai/artifact/9NxXfTmSWo5j4NyUuxmEPn';
+  var URL_ = 'https://claude.ai/artifact/87jf4Ef6HoRuKmPQXsn5Zs';
   var st = document.createElement('style');
   st.textContent = '.gate{width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;transition:transform .25s,box-shadow .25s,background-color .4s,border-color .4s}' +
     '.gate:hover,.gate:focus-visible{transform:translateY(-6px) scale(1.02);background:#f3ecdd;border-color:var(--beige);box-shadow:0 12px 28px rgba(140,116,75,.25)}' +
@@ -24,7 +24,7 @@
     var u = form.u.value.trim().toLowerCase(), p = form.p.value.normalize('NFC');
     /* a front door only: anyone can read this file, the books are protected by the Claude sign-in */
     if (u === 'alex' && p === '\u013e\u0165\u0161\u00ed') {
-      msg.innerHTML = '<a class="go" href="' + URL_ + '" target="_blank" rel="noopener">open Business Center</a>';
+      msg.innerHTML = '<a class="go" href="' + URL_ + '" target="_blank" rel="noopener">open Workspace</a>';
       window.open(URL_, '_blank', 'noopener');
     } else {
       form.p.value = '';
